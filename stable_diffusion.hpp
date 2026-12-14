@@ -380,6 +380,9 @@ static inline ncnn::Mat CFGDenoiser_CompVisDenoiser( ncnn::Net& net, float const
         float* u_ptr = denoised_uncond.channel( c );
         float* c_ptr = denoised_cond.channel( c );
 
+        // classifier-free guidance: blend the two UNet passes above as
+        // uncond + guidance_scale * ( cond - uncond ),
+        // where 7 is the guidance scale fixed by this port.
         for ( int hw = 0; hw < 64 * 64; hw++ )
         {
             ( *u_ptr ) = ( *u_ptr ) + 7 * ( ( *c_ptr ) - ( *u_ptr ) );
